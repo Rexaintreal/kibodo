@@ -59,3 +59,41 @@ for the knob just going with the standard **EC11 rotary encoder w/ push switch**
 still need to figure out: PCB gerber quote (checking that later), gasket material, and screws (deciding those after i actually finish the case design since screw length depends on wall thickness lol). also gotta double check the diode count once my matrix is finalized
 
 **Total time spent: 2.5 hour**
+
+# August 5th: Starting the Schematic in KiCad
+
+Finallyy opened KiCad and started the actual schematic today!!! :D
+
+## Power section
+
+Sooo i started with the simplest part first the battery connector i placed a conn_01x02 for battery and renamed the pins in symbol directly but for some reason the field was read only which was a bit weird but then i thought lets just draw a short wire on each pin and label them as pin 1 `BATT+` and pin 2 `BATT-`
+
+![Battery Connector](images/battery_connector.png)
+
+
+Noww we wanted to add the CN3065 charger module as a Conn_01x04 and i labelled the BATT-, VOUT (5V), GND same as before and as the labels matched from the battery ig it'll be connected without even drawing a wire yayaya 
+
+![Charger Connector](images/charger_connector.png)
+
+## ESP32-S3 connector
+
+
+Then it was time to add the esp32 s3 devkit as a generic pin as the mentioned marbastlib library has no symbol for this exact devkit i tried with Conn_02x20_Odd_Even (40 pins) but then saw the esp32 pinout and turns out it has 44 pins not 40 then i used the Conn_02x22_Odd_Even
+
+
+![Pinout Reference](images/esp32_pinout.png)
+
+Now it was time to map out the whole thing pin by pin against the official pinout diagram:
+- 6 rows on GPIO4, 5, 6, 7, 15, 16
+- 14 columns on GPIO17, 18, 8, 9, 10, 11, 12, 13, 14, 1, 2, 42, 41, 40
+- Encoder on GPIO39 (A), 38 (B), 37 (SW)
+- Display SPI on GPIO36 (CS), 35 (DC), 48 (RST), 47 (SCK), 21 (MOSI)
+- Avoided the strapping pins (0, 3, 45, 46), UART pins (43, 44), and USB D+/D- pins (19, 20) since those can cause boot issues or conflict with programming if used for the matrix
+
+so i labeled every pin with its raw GPIO name instead of renaming to ROW0/COL0/etc its simpler since net labels just need to match wherever I use them later, don't need to be "pretty." :3
+
+![ESP32-S3 Connector Labeled](images/esp32_connector.png)
+
+Now i think as i have started this i can now hopefully complete this i really want my OWN KEYBOARD!!
+
+**Total time spent: 1.5 hours**
