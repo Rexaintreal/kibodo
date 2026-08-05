@@ -1,0 +1,20 @@
+# KiCad backups/locks/history — not needed in repo
+schematics/.history/
+schematics/*.lck
+*-backups/
+*.bak
+
+# KiCad auto-generated files
+*-cache.lib
+fp-info-cache
+*.kicad_prl
+sym-lib-table
+fp-lib-table
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor junk
+.vscode/
+*.swp
